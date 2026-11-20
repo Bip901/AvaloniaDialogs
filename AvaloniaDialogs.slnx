@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="LICENSE.txt" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="AvaloniaDialogs.Demo/AvaloniaDialogs.Demo.csproj" />
+  <Project Path="AvaloniaDialogs/AvaloniaDialogs.csproj" />
+</Solution>
