@@ -20,5 +20,6 @@ await dialog.ShowAsync();
 
 * Built-in common dialogs: Loading Dialog, Snackbar, Twofold (e.g. Yes/No), Threefold (e.g. Cancel/Discard/Save)
 * Easy extensibility: to create your own dialogs, just inherit from `BaseDialog` (or `BaseDialog<>` if your dialog returns a result). For example, [here's a custom dialog](./AvaloniaDialogs.Demo/CustomDialog.axaml.cs) that displays a slider and returns the user's selection.
-* Added support for nested dialogs - that is, opening a new dialog while another is showing on the same DialogHost.
 * Improved keyboard UX - this library ensures correct keyboard focus to prevent interacting with elements below the dialog; Dialogs can be closed by pressing Escape by default; and more.
+* Added support for nested dialogs - that is, opening a new dialog while another is showing on the same DialogHost.
+    * Update: As of DialogHost.Avalonia 0.10.0 this is now a built-in feature
