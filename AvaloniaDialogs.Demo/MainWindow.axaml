@@ -13,7 +13,7 @@
 			<StyleInclude x:Key="CustomStyle" Source="/CustomStyle.axaml"/>
 		</ResourceDictionary>
 	</Window.Resources>
-	<dialogs:ReactiveDialogHost CloseOnClickAway="True">
+	<dialogs:ReactiveDialogHost CloseOnClickAway="True" IsMultipleDialogsEnabled="True">
 		<Grid>
 			<StackPanel Orientation="Vertical">
 				<TextBlock Text="Welcome to AvaloniaDialogs!"

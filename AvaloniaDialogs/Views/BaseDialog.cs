@@ -1,11 +1,10 @@
-﻿using Avalonia.Controls;
+﻿using System;
+using System.Threading.Tasks;
+using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using DialogHostAvalonia;
-using System;
-using System.Diagnostics.CodeAnalysis;
-using System.Threading.Tasks;
 
 namespace AvaloniaDialogs.Views;
 
@@ -16,14 +15,7 @@ namespace AvaloniaDialogs.Views;
 public abstract class BaseDialog : UserControl
 {
     private IInputElement? previousFocus;
-    private TaskCompletionSource<object?>? showNestedTask;
     private string? lastShowDialogHostIdentifier;
-
-    /// <summary>
-    /// Returns whether this dialog is being shown on top of another dialog.
-    /// </summary>
-    [MemberNotNullWhen(true, nameof(showNestedTask))]
-    internal bool IsShowingNested => showNestedTask != null;
 
     /// <summary>
     /// Called before closing this dialog. Return false to cancel.
@@ -47,7 +39,8 @@ public abstract class BaseDialog : UserControl
     /// <remarks>The default implementation focuses the first focusable child using DFS. If no such element was found, nothing is focused - this is undesirable behavior!</remarks>
     protected virtual void DoInitialFocus()
     {
-        InputElement? firstFocusableDescandant = (InputElement?)UIUtil.SelectLogicalDescendant(this, x => x is InputElement inputElement && inputElement.Focusable);
+        InputElement? firstFocusableDescandant = (InputElement?)
+            UIUtil.SelectLogicalDescendant(this, x => x is InputElement inputElement && inputElement.Focusable);
         firstFocusableDescandant?.Focus();
     }
 
@@ -63,24 +56,8 @@ public abstract class BaseDialog : UserControl
     /// </summary>
     public async Task<object?> ShowAsync(string? dialogIdentifier = null)
     {
-        DialogSession? currentSession = DialogHost.GetDialogSession(dialogIdentifier);
-        if (currentSession == null)
-        {
-            lastShowDialogHostIdentifier = dialogIdentifier;
-            return await DialogHost.Show(this, dialogIdentifier);
-        }
-        else
-        {
-            return await ShowNestedAsync(currentSession);
-        }
-    }
-
-    private async Task<object?> ShowNestedAsync(DialogSession session)
-    {
-        object? previousContent = session.Content;
-        showNestedTask = new((session, previousContent));
-        session.UpdateContent(this);
-        return await showNestedTask.Task.ConfigureAwait(false);
+        lastShowDialogHostIdentifier = dialogIdentifier;
+        return await DialogHost.Show(this, dialogIdentifier);
     }
 
     /// <summary>
@@ -93,20 +70,7 @@ public abstract class BaseDialog : UserControl
 
     protected internal void Close(object? result)
     {
-        if (IsShowingNested)
-        {
-            (DialogSession session, object? previousContent) = (ValueTuple<DialogSession, object?>)showNestedTask.Task.AsyncState!;
-            if (previousContent != null)
-            {
-                session.UpdateContent(previousContent);
-            }
-            showNestedTask.TrySetResult(result);
-            showNestedTask = null;
-        }
-        else
-        {
-            DialogHost.Close(lastShowDialogHostIdentifier, result);
-        }
+        DialogHost.Close(lastShowDialogHostIdentifier, result);
     }
 }
 
